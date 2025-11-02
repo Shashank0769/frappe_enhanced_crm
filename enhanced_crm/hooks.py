@@ -213,3 +213,22 @@ app_license = "MIT"
 # auth_hooks = [
 # 	"enhanced_crm.auth.validate"
 # ]
+# Document Events
+# ---------------
+# Hook on document methods and events
+
+doc_events = {
+    "Lead": {
+        "validate": "enhanced_crm.events.validate_financial_fields"
+    },
+    "Customer": {
+        "validate": "enhanced_crm.events.validate_financial_fields"
+    }
+}
+
+doctype_js = {
+    "Lead": "public/js/enhanced_lead.js"
+}
+override_whitelisted_methods = {
+    "erpnext.crm.doctype.lead.lead.make_customer": "enhanced_crm.api.make_customer_and_map"
+}
